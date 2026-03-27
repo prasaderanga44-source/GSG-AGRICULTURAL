@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing & Invoicing | GSG Agricultural</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">GSG <span>Agri</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Services</a></li>
+                <li><a href="billing.html" class="active">Billing</a></li>
+                <li><a href="records.html">Records</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="section">
+        <h2 class="section-title">Create New Bill</h2>
+        <div class="form-container">
+            <form id="billingForm">
+                <div class="form-group">
+                    <label for="machine">Machine Used</label>
+                    <select id="machine" required>
+                        <option value="Tractor">Tractor</option>
+                        <option value="Drone">Agricultural Drone</option>
+                        <option value="Rice Harvester">Rice Harvester</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="e.g. Meegaskada" required>
+                </div>
+                <div class="form-group">
+                    <label for="size">Size of Location (Units)</label>
+                    <input type="number" step="0.01" id="size" placeholder="e.g. Acres, Perches" required>
+                </div>
+                <div class="form-group">
+                    <label for="unitRate">Charged Amount (Per Unit) in LKR</label>
+                    <input type="number" step="0.01" id="unitRate" placeholder="e.g. 5000" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Generate Bill</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Invoice Modal -->
+    <div class="invoice-modal" id="invoiceModal">
+        <div class="invoice-content" id="printableInvoice">
+            <div class="invoice-header">
+                <h2>GSG Agricultural</h2>
+                <p>Meegaskada, Rathmalgahawewa | Tel: 0703671353</p>
+            </div>
+            <div class="invoice-details">
+                <p><strong>Date:</strong> <span id="invDate"></span></p>
+                <p><strong>Machine:</strong> <span id="invMachine"></span></p>
+                <p><strong>Location:</strong> <span id="invLocation"></span></p>
+                <hr style="margin: 1rem 0; border: 1px solid #ccc;">
+                <p><strong>Size:</strong> <span id="invSize"></span> Units</p>
+                <p><strong>Rate Per Unit:</strong> LKR <span id="invRate"></span></p>
+                <h3 style="margin-top: 1rem; color: #d32f2f;"><strong>Total Amount:</strong> LKR <span id="invTotal"></span></h3>
+            </div>
+            <div class="invoice-actions">
+                <button type="button" class="btn btn-secondary" id="closeModal">Close</button>
+                <button type="button" class="btn" id="printInvoice">Print Soft Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 GSG Agricultural. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
